@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AnnualSalary</fullName>
+    <active>true</active>
+    <errorConditionFormula>annual_salary__c &lt;&gt;  salary__c * 12</errorConditionFormula>
+    <errorDisplayField>Account_Active__c</errorDisplayField>
+    <errorMessage>annual salary is monthly salary * 12</errorMessage>
+</ValidationRule>

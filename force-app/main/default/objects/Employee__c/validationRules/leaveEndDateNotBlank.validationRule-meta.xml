@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>leaveEndDateNotBlank</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Employee_Status__c, &quot;On Leave&quot;),
+    ISBLANK(leave_end_date__c)
+)</errorConditionFormula>
+    <errorMessage>if user on the leave then mention end date</errorMessage>
+</ValidationRule>

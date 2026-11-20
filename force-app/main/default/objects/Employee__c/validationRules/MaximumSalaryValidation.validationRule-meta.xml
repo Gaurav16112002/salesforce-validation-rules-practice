@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MaximumSalaryValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>salary__c &gt; 100000</errorConditionFormula>
+    <errorMessage>salary cannot exeed 100000</errorMessage>
+</ValidationRule>

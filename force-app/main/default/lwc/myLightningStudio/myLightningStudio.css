@@ -1,0 +1,28 @@
+.main-container {
+    text-align: center;
+    padding: 50px;
+    min-height: 300px;
+    background-color: lightblue;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+h1 {
+    color: darkblue;
+    font-size: 30px;
+}
+
+h2 {
+    font-size: 40px;
+    color: black;
+}
+
+h3 {
+    font-size: 25px;
+    color: darkgreen;
+}
+
+p {
+    font-size: 18px;
+    color: darkslategray;
+}

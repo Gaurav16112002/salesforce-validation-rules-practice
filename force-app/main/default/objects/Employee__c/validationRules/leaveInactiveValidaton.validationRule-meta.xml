@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>leaveInactiveValidaton</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL( Employee_Status__c , &quot;On Leave&quot;),
+    NOT(ISPICKVAL(Employee_Status__c, &quot;Inactive&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Account_Active__c</errorDisplayField>
+    <errorMessage>when employees on the leave its status cannot be active</errorMessage>
+</ValidationRule>

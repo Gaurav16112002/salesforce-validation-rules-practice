@@ -1,0 +1,98 @@
+/* Player cards */
+.title-wrapper {
+    cursor: pointer;
+    padding: 10px;
+    margin: 4px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.title-wrapper:hover {
+    border-color: #9bbcff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.title-wrapper.selected {
+    border: 2px solid #1677ff;
+    background: #f0f6ff;
+    box-shadow: 0 3px 12px rgba(22, 119, 255, 0.15);
+}
+
+/* Small card image */
+.player-image {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 7px;
+    margin-bottom: 10px;
+}
+
+/* Right-side details panel */
+.details-panel {
+    min-height: 500px;
+    padding: 20px;
+    border: 1px solid #d8dde6;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Large selected player image */
+.details-image {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: #f4f6f9;
+    border-radius: 10px;
+    margin-top: 18px;
+}
+
+/* Stats */
+.stats-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.stat-box {
+    flex: 1;
+    padding: 14px 10px;
+    background: #edf4ff;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-label {
+    color: #5b6573;
+    font-size: 12px;
+}
+
+.stat-value {
+    color: #1258b0;
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.extra-details {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.extra-details p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.empty-state {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #6b7280;
+}

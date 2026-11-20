@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EmployeeCodeAndJoiningdateValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    OR(
+        ISCHANGED( CreatedById ),
+        ISCHANGED( Joining_Date__c )
+    )
+)</errorConditionFormula>
+    <errorMessage>employee cannot change their joining date and employee code after joining</errorMessage>
+</ValidationRule>

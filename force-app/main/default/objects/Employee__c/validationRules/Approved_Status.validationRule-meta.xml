@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Status</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Employee_Status__c, &quot;Active&quot;),
+    NOT(ISPICKVAL( Approval_Status__c , &quot;Approved&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Approval_Status__c</errorDisplayField>
+    <errorMessage>An employee cannot become Active without approval.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Email_Required_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISNULL( Mail__c )</errorConditionFormula>
+    <errorDisplayField>Mail__c</errorDisplayField>
+    <errorMessage>Email is required.</errorMessage>
+</ValidationRule>

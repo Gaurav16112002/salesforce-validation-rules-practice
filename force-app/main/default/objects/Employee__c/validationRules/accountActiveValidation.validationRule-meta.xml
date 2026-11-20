@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>accountActiveValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Employee_Status__c, &quot;Active&quot;),
+    ISPICKVAL(PRIORVALUE(Employee_Status__c), &quot;Inactive&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Account_Active__c</errorDisplayField>
+    <errorMessage>if account converted inactive then it cant return back to active</errorMessage>
+</ValidationRule>

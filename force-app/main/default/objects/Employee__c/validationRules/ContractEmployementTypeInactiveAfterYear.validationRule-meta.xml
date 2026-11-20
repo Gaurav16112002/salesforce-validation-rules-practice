@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ContractEmployementTypeInactiveAfterYear</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL( employement_type__c , &quot;Contract&quot;),
+    TODAY() &gt;= ADDMONTHS( Joining_Date__c , 12),
+    NOT(ISPICKVAL( Employee_Status__c , &quot;Inactive&quot;))
+)</errorConditionFormula>
+    <errorMessage>if employee type is contractual then inactive after 12 month</errorMessage>
+</ValidationRule>

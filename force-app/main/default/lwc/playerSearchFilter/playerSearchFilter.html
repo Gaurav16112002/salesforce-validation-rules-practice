@@ -1,0 +1,56 @@
+<template>
+    <lightning-card title="Find a Player">
+
+        <!-- New Cricketer Button -->
+        <lightning-button
+            label="New Cricketer"
+            onclick={createCricketers}
+            slot="actions">
+        </lightning-button>
+
+        <!-- Country / Nationality Picklist -->
+        <div class="slds-align_absolute-center slds-p-around_medium">
+
+            <div style="width: 300px;">
+
+                <lightning-combobox
+                    name="nationality"
+                    label="Select Country"
+                    value={selectedCricketerNationality}
+                    options={optionsArray}
+                    placeholder="Select Country"
+                    onchange={handleOptionChange}>
+                </lightning-combobox>
+
+            </div>
+
+        </div>
+
+        <!-- Selected Country Display -->
+        <div class="slds-align_absolute-center slds-p-bottom_medium">
+
+            <template if:true={selectedCricketerNationality}>
+                <p>
+                    Selected Country:
+                    <strong>{selectedCricketerNationality}</strong>
+                </p>
+            </template>
+
+            <template if:false={selectedCricketerNationality}>
+                <p>Showing players from all countries</p>
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+    <!-- Child Component: Filtered Players and Details -->
+    <div class="slds-p-top_medium">
+
+        <c-player-search-result
+            nationality={selectedCricketerNationality}>
+        </c-player-search-result>
+
+    </div>
+
+</template>

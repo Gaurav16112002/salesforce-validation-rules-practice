@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WorkingDayValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>working_days__c &gt; 28</errorConditionFormula>
+    <errorMessage>working days cannot grater than 28</errorMessage>
+</ValidationRule>

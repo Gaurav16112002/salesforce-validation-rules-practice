@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MonthlyTotalDaysWithWorkingAndLeave</fullName>
+    <active>true</active>
+    <errorConditionFormula>leave_days__c +  working_days__c &gt; 31</errorConditionFormula>
+    <errorDisplayField>working_days__c</errorDisplayField>
+    <errorMessage>leave days and working days cannot executed 31 dayys</errorMessage>
+</ValidationRule>

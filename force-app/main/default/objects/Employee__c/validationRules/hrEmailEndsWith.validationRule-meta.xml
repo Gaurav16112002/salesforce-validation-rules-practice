@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>hrEmailEndsWith</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL( Depertment__c , &quot;HR&quot;),
+    NOT(CONTAINS( Mail__c , &quot;@thesmartbridge.com&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Mail__c</errorDisplayField>
+    <errorMessage>if department is HR then email ends with @thesmartbridge.com</errorMessage>
+</ValidationRule>

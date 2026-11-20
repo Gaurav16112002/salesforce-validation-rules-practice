@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MaximumSalaryHike</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    ISCHANGED(salary__c),
+     salary__c &gt; PRIORVALUE(salary__c) * 1.25
+)</errorConditionFormula>
+    <errorMessage>salary cannot increased by 25%</errorMessage>
+</ValidationRule>

@@ -1,0 +1,25 @@
+<template>
+    <div class="main-container" onclick={changeColor}>
+
+        <h1>My Digital Clock</h1>
+
+        <h2>{currentTime}</h2>
+
+        <h3>{greeting}</h3>
+
+        <p>☀️ Weather: Have a wonderful day!</p>
+
+        <p>Click anywhere to change the screen color</p>
+
+    </div>
+
+    <div>
+        <lightning-card title = 'parent card'>
+            <c-child-component myname = 'Gaurav Dadhore Betul'></c-child-component>
+        <lightning-button variant = 'brand' label = 'submit' onclick={handleclick}>
+
+        </lightning-button>
+
+        </lightning-card>
+    </div>
+</template>

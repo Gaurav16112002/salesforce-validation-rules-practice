@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>employementSalaryRange</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        ISPICKVAL( employement_type__c , &quot;full-time&quot;),
+        salary__c &lt; 20000
+    ),
+    AND(
+        ISPICKVAL(employement_type__c, &quot;part-time&quot;),
+        salary__c &lt; 10000
+    ),
+    AND(
+        ISPICKVAL(employement_type__c, &quot;contract&quot;),
+        salary__c &lt; 15000
+    )
+)</errorConditionFormula>
+    <errorDisplayField>salary__c</errorDisplayField>
+    <errorMessage>if employement type is full-time is grater than 20000 and part-time grater than 10000 and contract grater than 15000 and intern salary must be grater than 7000</errorMessage>
+</ValidationRule>

@@ -1,0 +1,194 @@
+<template>
+    <lightning-card title="Player Search Result">
+
+        <lightning-layout multiple-rows="true">
+
+            <!-- LEFT SIDE: Player Cards -->
+            <lightning-layout-item
+                size="8"
+                padding="around-small">
+
+                <lightning-layout multiple-rows="true">
+
+                    <template if:true={cricketersdata.length}>
+
+                        <template
+                            for:each={cricketersdata}
+                            for:item="player">
+
+                            <lightning-layout-item
+                                key={player.Id}
+                                size="4"
+                                padding="around-small">
+
+                                <div
+                                    class={player.cardClass}
+                                    data-id={player.Id}
+                                    onclick={handleClickPlayerCard}>
+
+                                    <!-- Player Image -->
+                                    <div class="tile">
+                                        <img
+                                            class="player-image"
+                                            src={player.Image_URL__c}
+                                            alt={player.Name}
+                                        />
+                                    </div>
+
+                                    <!-- Player Basic Information -->
+                                    <div class="player-data">
+
+                                        <h2 class="slds-text-heading_medium">
+                                            {player.Name}
+                                        </h2>
+
+                                        <p>
+                                            <strong>Runs:</strong>
+                                            {player.Runs__c}
+                                        </p>
+
+                                        <p>
+                                            <strong>Age:</strong>
+                                            {player.age__c}
+                                        </p>
+
+                                        <p>
+                                            <strong>Country:</strong>
+                                            {player.Nationality__c}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </lightning-layout-item>
+
+                        </template>
+
+                    </template>
+
+                    <!-- No Player Found -->
+                    <template if:false={cricketersdata.length}>
+                        <lightning-layout-item
+                            size="12"
+                            padding="around-medium">
+
+                            <div class="empty-state">
+                                <lightning-icon
+                                    icon-name="utility:search"
+                                    size="large">
+                                </lightning-icon>
+
+                                <h2 class="slds-text-heading_medium slds-m-top_medium">
+                                    No Players Found
+                                </h2>
+
+                                <p>
+                                    No players found for the selected country.
+                                </p>
+                            </div>
+
+                        </lightning-layout-item>
+                    </template>
+
+                </lightning-layout>
+
+            </lightning-layout-item>
+
+            <!-- RIGHT SIDE: Selected Player Details -->
+            <lightning-layout-item
+                size="4"
+                padding="around-small">
+
+                <div class="details-panel">
+
+                    <template if:true={selectedPlayer}>
+
+                        <h2 class="slds-text-heading_large">
+                            Player Details
+                        </h2>
+
+                        <!-- Selected Player Image -->
+                        <img
+                            class="details-image"
+                            src={selectedPlayer.Image_URL__c}
+                            alt={selectedPlayer.Name}
+                        />
+
+                        <!-- Selected Player Name -->
+                        <h1 class="slds-text-heading_large slds-m-top_medium">
+                            {selectedPlayer.Name}
+                        </h1>
+
+                        <!-- Player Statistics -->
+                        <div class="stats-container">
+
+                            <div class="stat-box">
+                                <p class="stat-label">
+                                    Total Runs
+                                </p>
+
+                                <p class="stat-value">
+                                    {selectedPlayer.Runs__c}
+                                </p>
+                            </div>
+
+                            <div class="stat-box">
+                                <p class="stat-label">
+                                    Age
+                                </p>
+
+                                <p class="stat-value">
+                                    {selectedPlayer.age__c}
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- Additional Details -->
+                        <div class="extra-details">
+
+                            <p>
+                                <strong>Country:</strong>
+                                {selectedPlayer.Nationality__c}
+                            </p>
+
+                            <p>
+                                <strong>Player Record ID:</strong>
+                                {selectedPlayer.Id}
+                            </p>
+
+                        </div>
+
+                    </template>
+
+                    <!-- No Player Selected -->
+                    <template if:false={selectedPlayer}>
+
+                        <div class="empty-state">
+
+                            <lightning-icon
+                                icon-name="utility:contact"
+                                size="large">
+                            </lightning-icon>
+
+                            <h2 class="slds-text-heading_medium slds-m-top_medium">
+                                Select a Player
+                            </h2>
+
+                            <p>
+                                Select a player card to view their complete details here.
+                            </p>
+
+                        </div>
+
+                    </template>
+
+                </div>
+
+            </lightning-layout-item>
+
+        </lightning-layout>
+
+    </lightning-card>
+</template>

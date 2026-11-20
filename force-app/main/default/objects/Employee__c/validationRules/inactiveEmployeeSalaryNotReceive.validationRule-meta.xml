@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>inactiveEmployeeSalaryNotReceive</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+    ISPICKVAL(Employee_Status__c, &quot;Inactive&quot;),
+    ISCHANGED(salary__c),
+    salary__c &gt; PRIORVALUE(salary__c)
+)</errorConditionFormula>
+    <errorMessage>inactive Employe cannot receive salary</errorMessage>
+</ValidationRule>
