@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>employement_type__c</fullName>
+    <label>employement type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>part-time</fullName>
+                <default>false</default>
+                <label>part-time</label>
+            </value>
+            <value>
+                <fullName>full-time</fullName>
+                <default>false</default>
+                <label>full-time</label>
+            </value>
+            <value>
+                <fullName>contract</fullName>
+                <default>false</default>
+                <label>contract</label>
+            </value>
+            <value>
+                <fullName>intern</fullName>
+                <default>false</default>
+                <label>intern</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
